@@ -1,59 +1,73 @@
+type UserRole = "admin" | "bendahara" | "sekretaris" | "anggota";
+
 interface UserProps {
-  id: string;
+  id?: string;
   name: string;
   username: string;
   password: string;
-  role: "admin" | "annggota" | "bendahara";
+  role: UserRole;
 }
 
-interface EventProps {
-  id: string;
-  title: string;
-  description: string;
-  target_amount: number;
-  deadline: string;
-  created_by: string;
-  user?: UserProps;
-  created_at?: string;
+interface MemberProps {
+  id?: string;
+  name: string;
+  contact_info?: string;
 }
 
-interface EventMemberProps {
-  id: string;
-  event_id: string;
-  event?: EventProps;
-  user_id: string;
-  user?: UserProps;
-  joined_at: string;
-}
+type ContributionStatus = "belum bayar" | "sudah bayar" | "terlambat";
 
-interface KasProps {
-  id: string;
-  user_id: string;
-  user?: UserProps;
-  event_id?: string;
-  event?: EventProps;
-  type: string;
+interface MemberContributionProps {
+  id?: string;
+  member_id: string;
+  member: MemberProps;
   amount: number;
-  week: number;
-  month: number;
-  year: number;
-  status: string;
-  note?: string;
-  created_by?: string;
-  created_at: string;
+  due_date: string;
+  paid_date?: string;
+  status: ContributionStatus;
 }
+
+type TransactionType = "in" | "out";
+
+interface TransactionProps {
+  id?: string;
+  user_id: string;
+  user: UserProps;
+  type: TransactionType;
+  amoundt: number;
+  description?: string;
+  date: string;
+}
+
+type ReportType = "weekly" | "monthly" | "custom";
+
+interface ReportProps {
+  id?: string;
+  report_type: ReportType;
+  start_date: string;
+  end_date: string;
+  generated_by: string;
+  user: UserProps;
+  generated_at: string;
+}
+
+interface MeetingProps {
+  id?: string;
+  meeting_date: string;
+  week_number: number;
+  year: number;
+  notes?: string;
+}
+
+type AttendanceStatus = "hadir" | "tidak hadir" | "izin";
 
 interface AttendanceProps {
-  id: string;
-  user_id: string;
-  user?: UserProps;
-  event_id?: string;
-  event?: EventProps;
-  week: number;
-  month: number;
-  year: number;
-  status: string;
-  note?: string;
-  created_by?: string;
-  created_at: string;
+  id?: string;
+  meeting_id: string;
+  meeting: MeetingProps;
+  member_id: string;
+  member: MemberProps;
+  status: AttendanceStatus;
+  recorded_by: string;
+  user: UserProps;
+  recorded_at?: string;
 }

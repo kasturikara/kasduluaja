@@ -1,6 +1,6 @@
 import { Outlet, Route, Routes } from "react-router-dom";
 import { AdminLayout } from "../layout";
-import { DashboardPages } from "../pages";
+import { DashboardPages, NotFoundPages } from "../pages";
 
 const AdminRoutes = ({ user }: { user: UserProps }) => {
   return (
@@ -16,6 +16,7 @@ const AdminRoutes = ({ user }: { user: UserProps }) => {
         <Route path="/users" element={<div>Users Management</div>} />
         <Route path="/settings" element={<div>Settings</div>} />
       </Route>
+      <Route path="*" element={<NotFoundPages />} />
     </Routes>
   );
 };

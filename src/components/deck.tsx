@@ -61,19 +61,19 @@ const menuIcons = {
 
 const menuItems: Record<string, MenuItem[]> = {
   admin: [
-    { path: "/", icon: menuIcons.kasmasuk, label: "Kas Masuk" },
-    { path: "/", icon: menuIcons.kaskeluar, label: "Kas Keluar" },
-    { path: "/", icon: menuIcons.absensi, label: "Absensi" },
-    { path: "/", icon: menuIcons.anggota, label: "Anggota" },
+    { path: "/kas-in", icon: menuIcons.kasmasuk, label: "Kas Masuk" },
+    { path: "/kas-out", icon: menuIcons.kaskeluar, label: "Kas Keluar" },
+    { path: "/attendance", icon: menuIcons.absensi, label: "Absensi" },
+    { path: "/users", icon: menuIcons.anggota, label: "Anggota" },
   ],
   bendahara: [
-    { path: "/", icon: menuIcons.kasmasuk, label: "Kas Masuk" },
-    { path: "/", icon: menuIcons.kaskeluar, label: "Kas Keluar" },
-    { path: "/", icon: menuIcons.anggota, label: "Anggota" },
+    { path: "/kas-in", icon: menuIcons.kasmasuk, label: "Kas Masuk" },
+    { path: "/kas-out", icon: menuIcons.kaskeluar, label: "Kas Keluar" },
+    { path: "/users", icon: menuIcons.anggota, label: "Anggota" },
   ],
   sekretaris: [
-    { path: "/", icon: menuIcons.absensi, label: "Absensi" },
-    { path: "/", icon: menuIcons.anggota, label: "Anggota" },
+    { path: "/attendance", icon: menuIcons.absensi, label: "Absensi" },
+    { path: "/users", icon: menuIcons.anggota, label: "Anggota" },
   ],
 };
 
