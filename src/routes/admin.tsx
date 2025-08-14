@@ -7,14 +7,14 @@ const AdminRoutes = ({ user }: { user: UserProps }) => {
     <Routes>
       <Route
         element={
-          <AdminLayout>
+          <AdminLayout role={user.role}>
             <Outlet />
           </AdminLayout>
         }
       >
         <Route path="/" element={<DashboardPages user={user} />} />
-        <Route path="users" element={<div>Users Management</div>} />
-        <Route path="settings" element={<div>Settings</div>} />
+        <Route path="/users" element={<div>Users Management</div>} />
+        <Route path="/settings" element={<div>Settings</div>} />
       </Route>
     </Routes>
   );

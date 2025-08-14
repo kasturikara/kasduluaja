@@ -1,4 +1,5 @@
-import NavbarComponent from "./navbar";
+import DeckComponent from "./deck";
+import HeaderComponent from "./header";
 import SidebarComponent from "./sidebar";
 
-export { NavbarComponent, SidebarComponent };
+export { DeckComponent, HeaderComponent, SidebarComponent };
